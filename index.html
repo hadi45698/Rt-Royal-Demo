@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rt Royal Banquet | Luxury Wedding Venue in Lahore</title>
+<meta name="description" content="Make your special day truly royal at Rt Royal Banquet. Luxury venue, elegant decor, spacious hall, and premium packages for weddings and events.">
+<link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3014/3014572.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:'Poppins',sans-serif;
+    background:#0a0a0a;
+    color:#e8e8e8;
+    overflow-x:hidden;
+  }
+  :root {
+    --gold: #d4af37;
+    --gold-dark: #b8942e;
+    --muted: #9a9a9a;
+  }
+  html { scroll-behavior:smooth; }
+
+  /* NAVBAR */
+  nav {
+    position:fixed; top:0; left:0; width:100%;
+    padding:18px 40px;
+    display:flex; justify-content:space-between; align-items:center;
+    z-index:1000;
+    background:rgba(10,10,10,.95);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid rgba(212,175,55,.2);
+  }
+  .logo {
+    font-family:'Playfair Display',serif;
+    font-size:24px; font-weight:900;
+    color:#fff; display:flex; align-items:center; gap:8px;
+  }
+  .logo span { color:var(--gold); }
+  .logo i { color:var(--gold); font-size:20px; }
+  .nav-links { display:flex; gap:30px; list-style:none; }
+  .nav-links a {
+    color:#e8e8e8; text-decoration:none;
+    font-size:13px; font-weight:500;
+    letter-spacing:1.5px; text-transform:uppercase;
+    transition:color .3s;
+  }
+  .nav-links a:hover { color:var(--gold); }
+  
+  .nav-actions { display:flex; align-items:center; gap:20px; }
+  
+  .btn-gold {
+    background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+    color:#0a0a0a; border:none;
+    padding:12px 26px; border-radius:50px;
+    font-weight:600; font-size:12px;
+    letter-spacing:1.5px; cursor:pointer;
+    text-transform:uppercase; text-decoration:none;
+    display:inline-block; transition:all .3s;
+  }
+  .btn-gold:hover { transform:translateY(-2px); box-shadow:0 10px 25px rgba(212,175,55,.5); }
+  
+  .menu-btn {
+    display:none; background:none; border:1px solid rgba(212,175,55,.4);
+    color:var(--gold); font-size:20px; cursor:pointer;
+    width:44px; height:44px; border-radius:50%;
+    transition:all .3s;
+  }
+  .menu-btn:hover { background:var(--gold); color:#000; }
+
+  /* SIDEBAR */
+  .overlay {
+    position:fixed; inset:0; background:rgba(0,0,0,.8);
+    backdrop-filter:blur(5px); z-index:1500;
+    opacity:0; visibility:hidden; transition:all .4s;
+  }
+  .overlay.show { opacity:1; visibility:visible; }
+  
+  .sidebar {
+    position:fixed; top:0; right:-400px;
+    width:350px; height:100vh;
+    background:linear-gradient(180deg,#141414,#000);
+    z-index:2000;
+    padding:60px 40px;
+    transition:right .5s cubic-bezier(.77,0,.18,1);
+    border-left:1px solid rgba(212,175,55,.3);
+    overflow-y:auto;
+    box-shadow:-20px 0 60px rgba(0,0,0,.8);
+  }
+  .sidebar.open { right:0; }
+  
+  .sidebar-close {
+    position:absolute; top:25px; right:25px;
+    background:none; border:1px solid var(--gold);
+    color:var(--gold); width:40px; height:40px;
+    border-radius:50%; cursor:pointer; font-size:18px;
+    transition:all .3s;
+  }
+  .sidebar-close:hover { background:var(--gold); color:#000; transform:rotate(90deg); }
+  
+  .sidebar h2 { font-family:'Playfair Display',serif; color:var(--gold); font-size:28px; margin-bottom:5px; }
+  .sidebar .divider { width:50px; height:3px; background:var(--gold); margin:15px 0 25px; }
+  .sidebar p { color:var(--muted); font-size:13px; line-height:1.8; margin-bottom:30px; }
+  
+  .sidebar-links { list-style:none; margin-bottom:30px; }
+  .sidebar-links li { border-bottom:1px solid rgba(212,175,55,.1); }
+  .sidebar-links a {
+    display:flex; align-items:center; gap:15px;
+    padding:16px 0; color:#e8e8e8; text-decoration:none; font-size:15px; transition:all .3s;
+  }
+  .sidebar-links a i { color:var(--gold); font-size:16px; width:20px; }
+  .sidebar-links a:hover { color:var(--gold); padding-left:10px; }
+  
+  .sidebar-contact h3 { color:var(--gold); font-size:13px; letter-spacing:2px; text-transform:uppercase; margin-bottom:15px; }
+  .sidebar-contact p { display:flex; align-items:center; gap:12px; margin-bottom:12px; font-size:14px; color:#e8e8e8; }
+  .sidebar-contact i { color:var(--gold); }
+
+  /* HERO */
+  .hero {
+    height:100vh; min-height:650px;
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+    background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.85)),
+      url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1600&q=80') center/cover;
+    padding:0 20px;
+  }
+  .hero-content { max-width:1000px; }
+  .hero-badge {
+    display:inline-block; padding:10px 24px; border:1px solid var(--gold); border-radius:50px;
+    color:var(--gold); font-size:11px; letter-spacing:4px; text-transform:uppercase; margin-bottom:25px;
+    background:rgba(212,175,55,.1);
+  }
+  .hero h1 {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(42px,8vw,90px);
+    font-weight:900; line-height:1.1; margin-bottom:15px;
+  }
+  .hero h1 span { color:var(--gold); display:block; font-family:'Great Vibes',cursive; font-weight:400; font-size:1.1em; }
+  .hero-divider { color:var(--gold); font-size:20px; letter-spacing:15px; margin:20px 0; }
+  .hero-tagline {
+    font-family:'Poppins',sans-serif;
+    font-size:clamp(16px,2vw,20px);
+    color:#e8e8e8; max-width:700px; margin:0 auto 30px; font-weight:300;
+  }
+  
+  /* HERO BUTTONS (Fixed) */
+  .hero-btns { 
+    display:flex; 
+    gap:15px; 
+    justify-content:center; 
+    flex-wrap:wrap; 
+    margin-bottom:50px; 
+  }
+  .btn-outline {
+    background:transparent; color:#fff;
+    border:1px solid var(--gold);
+    padding:12px 26px; border-radius:50px;
+    font-weight:600; font-size:12px;
+    letter-spacing:1.5px; cursor:pointer;
+    text-transform:uppercase; text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:all .3s;
+  }
+  .btn-outline:hover { background:var(--gold); color:#000; transform:translateY(-2px); }
+  
+  /* HERO HIGHLIGHTS */
+  .hero-highlights {
+    display:flex; justify-content:center; gap:30px; flex-wrap:wrap;
+    border-top:1px solid rgba(212,175,55,.2); padding-top:30px;
+  }
+  .highlight-item { display:flex; align-items:center; gap:10px; font-size:13px; color:#fff; font-weight:500; letter-spacing:1px; }
+  .highlight-item i { color:var(--gold); font-size:18px; }
+
+  /* SECTIONS */
+  section { padding:90px 40px; }
+  .section-title { text-align:center; margin-bottom:50px; }
+  .section-title .sub { color:var(--gold); font-size:12px; letter-spacing:5px; text-transform:uppercase; display:block; margin-bottom:15px; }
+  .section-title h2 { font-family:'Playfair Display',serif; font-size:clamp(30px,4vw,50px); font-weight:700; }
+  .section-title h2 span { color:var(--gold); font-style:italic; font-family:'Great Vibes',cursive; font-weight:400; }
+  .section-title .line { width:80px; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:20px auto 0; }
+
+  /* PACKAGES */
+  #packages { background:#141414; }
+  .package-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:30px; max-width:1200px; margin:0 auto; }
+  .package-card {
+    background:linear-gradient(160deg,#1a1a1a,#0c0c0c);
+    border:1px solid rgba(212,175,55,.2); border-radius:20px; padding:40px 30px; position:relative; transition:all .4s;
+  }
+  .package-card:hover { transform:translateY(-10px); border-color:var(--gold); box-shadow:0 25px 60px rgba(212,175,55,.25); }
+  .package-card.featured { background:linear-gradient(160deg,#2a2210,#0c0c0c 70%); border-color:var(--gold); transform:scale(1.03); box-shadow:0 20px 50px rgba(212,175,55,.2); }
+  .package-card.featured:hover { transform:scale(1.03) translateY(-10px); }
+  .popular-badge {
+    position:absolute; top:20px; right:20px; background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+    color:#000; font-size:10px; font-weight:800; letter-spacing:2px; padding:8px 16px; border-radius:50px; text-transform:uppercase;
+  }
+  .package-icon { width:70px; height:70px; border-radius:18px; background:rgba(212,175,55,.1); border:1px solid rgba(212,175,55,.25); display:flex; align-items:center; justify-content:center; font-size:30px; color:var(--gold); margin-bottom:24px; }
+  .package-card:hover .package-icon { background:linear-gradient(135deg,var(--gold),var(--gold-dark)); color:#000; }
+  .package-name { font-family:'Playfair Display',serif; font-size:30px; font-weight:700; margin-bottom:8px; }
+  .package-desc { color:var(--muted); font-size:13px; line-height:1.6; margin-bottom:20px; }
+  .package-price { display:flex; align-items:flex-end; gap:8px; margin-bottom:25px; padding-bottom:25px; border-bottom:1px dashed rgba(212,175,55,.25); }
+  .package-price .currency { color:var(--gold); font-size:20px; font-weight:600; margin-bottom:8px; }
+  .package-price .amount { font-family:'Playfair Display',serif; font-size:48px; font-weight:900; color:var(--gold); line-height:1; }
+  .package-price .per { color:var(--muted); font-size:13px; margin-bottom:10px; }
+  .package-features { list-style:none; margin-bottom:25px; }
+  .package-features li { display:flex; align-items:flex-start; gap:12px; margin-bottom:12px; font-size:13.5px; line-height:1.5; color:#ccc; }
+  .package-features li i { color:var(--gold); font-size:11px; margin-top:3px; flex-shrink:0; width:18px; height:18px; background:rgba(212,175,55,.12); border-radius:50%; display:flex; align-items:center; justify-content:center; }
+  .package-btn {
+    width:100%; padding:15px; border-radius:12px; background:transparent; border:1px solid var(--gold); color:var(--gold);
+    font-family:'Poppins',sans-serif; font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+    cursor:pointer; transition:all .3s; text-decoration:none; display:block; text-align:center;
+  }
+  .package-btn:hover { background:linear-gradient(135deg,var(--gold),var(--gold-dark)); color:#000; transform:translateY(-2px); }
+  .package-card.featured .package-btn { background:linear-gradient(135deg,var(--gold),var(--gold-dark)); color:#000; }
+
+  /* GALLERY */
+  .gallery-grid { display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:200px; gap:15px; max-width:1300px; margin:0 auto; }
+  .gallery-item { position:relative; overflow:hidden; border-radius:14px; cursor:pointer; }
+  .gallery-item:nth-child(1) { grid-column:span 2; grid-row:span 2; }
+  .gallery-item:nth-child(5) { grid-column:span 2; }
+  .gallery-item img { width:100%; height:100%; object-fit:cover; transition:transform .6s; }
+  .gallery-item:hover img { transform:scale(1.1); }
+  .gallery-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,.9),transparent); display:flex; align-items:flex-end; padding:20px; opacity:0; transition:opacity .4s; }
+  .gallery-item:hover .gallery-overlay { opacity:1; }
+  .gallery-overlay span { color:var(--gold); font-family:'Playfair Display',serif; font-size:18px; font-weight:600; }
+
+  /* LIGHTBOX */
+  .lightbox { position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,.95); display:flex; align-items:center; justify-content:center; opacity:0; visibility:hidden; transition:all .3s; padding:20px; }
+  .lightbox.show { opacity:1; visibility:visible; }
+  .lightbox img { max-width:95%; max-height:90vh; border-radius:10px; transform:scale(.95); transition:transform .3s; box-shadow:0 20px 50px rgba(0,0,0,.8); }
+  .lightbox.show img { transform:scale(1); }
+  .lightbox-close { position:absolute; top:30px; right:30px; background:var(--gold); color:#000; border:none; width:50px; height:50px; border-radius:50%; font-size:22px; cursor:pointer; transition:all .3s; }
+  .lightbox-close:hover { transform:scale(1.1) rotate(90deg); }
+
+  /* CONTACT & MAP */
+  #contact { background:#141414; }
+  .contact-layout { display:grid; grid-template-columns:1fr 1fr; gap:40px; max-width:1200px; margin:0 auto; }
+  
+  /* Contact Info Cards */
+  .contact-info-wrap { display:flex; flex-direction:column; gap:20px; }
+  .contact-item { background:linear-gradient(145deg,#0a0a0a,#0f0f0f); padding:25px; border-radius:16px; border:1px solid rgba(212,175,55,.15); display:flex; gap:20px; align-items:flex-start; transition:all .3s; }
+  .contact-item:hover { border-color:var(--gold); transform:translateX(5px); }
+  .contact-icon { width:50px; height:50px; flex-shrink:0; border-radius:12px; background:rgba(212,175,55,.1); border:1px solid rgba(212,175,55,.25); display:flex; align-items:center; justify-content:center; font-size:20px; color:var(--gold); }
+  .contact-info h4 { font-size:15px; margin-bottom:5px; letter-spacing:1px; }
+  .contact-info p { color:var(--muted); font-size:13.5px; line-height:1.6; }
+  .contact-info a { color:var(--gold); text-decoration:none; font-weight:600; }
+  
+  /* Map */
+  .map-wrap { height:250px; border-radius:16px; overflow:hidden; border:1px solid rgba(212,175,55,.2); }
+  .map-wrap iframe { width:100%; height:100%; border:0; }
+
+  /* Booking Form */
+  .booking-form-wrap { background:linear-gradient(145deg,#0a0a0a,#0f0f0f); padding:35px; border-radius:16px; border:1px solid rgba(212,175,55,.2); }
+  .booking-form-wrap h3 { font-family:'Playfair Display',serif; font-size:24px; margin-bottom:20px; color:var(--gold); }
+  .form-group { margin-bottom:15px; }
+  .form-group label { display:block; font-size:12px; color:var(--gold); margin-bottom:6px; letter-spacing:1px; text-transform:uppercase; }
+  .form-group input, .form-group select {
+    width:100%; padding:12px 15px; background:rgba(255,255,255,.05); border:1px solid rgba(212,175,55,.3);
+    border-radius:8px; color:#fff; font-family:'Poppins',sans-serif; font-size:14px; outline:none; transition:all .3s;
+  }
+  .form-group input:focus, .form-group select:focus { border-color:var(--gold); background:rgba(212,175,55,.05); }
+  .form-group select option { background:#141414; color:#fff; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:15px; }
+  .booking-form-wrap button { width:100%; padding:14px; background:linear-gradient(135deg,#25d366,#128c7e); color:#fff; border:none; border-radius:8px; font-size:14px; font-weight:600; text-transform:uppercase; letter-spacing:1px; cursor:pointer; transition:all .3s; margin-top:10px; display:flex; align-items:center; justify-content:center; gap:10px; }
+  .booking-form-wrap button:hover { transform:translateY(-2px); box-shadow:0 10px 25px rgba(37,211,102,.4); }
+
+  /* FOOTER */
+  footer { background:#000; padding:40px 40px 20px; border-top:1px solid rgba(212,175,55,.2); text-align:center; }
+  .footer-logo { font-family:'Playfair Display',serif; font-size:28px; font-weight:900; color:#fff; display:inline-flex; align-items:center; gap:8px; margin-bottom:10px; }
+  .footer-logo span { color:var(--gold); }
+  .footer-logo i { color:var(--gold); font-size:20px; }
+  .footer-social { display:flex; justify-content:center; gap:15px; margin:20px 0; }
+  .footer-social a { width:40px; height:40px; border-radius:50%; border:1px solid rgba(212,175,55,.3); display:flex; align-items:center; justify-content:center; color:var(--gold); text-decoration:none; transition:all .3s; }
+  .footer-social a:hover { background:var(--gold); color:#000; transform:translateY(-3px); }
+  .footer-bottom { padding-top:20px; border-top:1px solid rgba(212,175,55,.1); color:var(--muted); font-size:12px; }
+  .footer-bottom span { color:var(--gold); font-weight:600; }
+
+  /* FLOATING WHATSAPP */
+  .floating-wa { position:fixed; bottom:25px; right:25px; z-index:900; }
+  .floating-wa a { display:flex; align-items:center; justify-content:center; width:60px; height:60px; border-radius:50%; background:linear-gradient(135deg,#25d366,#128c7e); color:#fff; font-size:30px; text-decoration:none; box-shadow:0 8px 25px rgba(0,0,0,.5); transition:transform .3s; }
+  .floating-wa a:hover { transform:scale(1.1); }
+
+  /* RESPONSIVE */
+  @media(max-width:1024px) {
+    .gallery-grid { grid-template-columns:repeat(2,1fr); grid-auto-rows:180px; }
+    .gallery-item:nth-child(1), .gallery-item:nth-child(5) { grid-column:span 1; grid-row:span 1; }
+    .contact-layout { grid-template-columns:1fr; }
+    .package-card.featured { transform:scale(1); }
+    .package-card.featured:hover { transform:translateY(-10px); }
+  }
+  @media(max-width:768px) {
+    nav { padding:14px 20px; }
+    .logo { font-size:20px; }
+    .nav-links { display:none; }
+    .btn-gold.nav-btn { display:none; }
+    .menu-btn { display:flex; align-items:center; justify-content:center; }
+    .sidebar { width:100%; right:-100%; }
+    
+    section { padding:60px 20px; }
+    .hero { min-height: 100vh; height: auto; padding: 100px 20px 50px; }
+    .hero h1 { font-size:38px; }
+    .hero-highlights { gap:15px; }
+    .highlight-item { font-size:11px; }
+    .package-card { padding:30px 20px; }
+    .gallery-grid { gap:10px; grid-auto-rows:130px; }
+    .contact-item { padding:18px; gap:15px; }
+    .form-row { grid-template-columns:1fr; }
+    .booking-form-wrap { padding:25px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo"><i class="fa-solid fa-crown"></i> Rt Royal <span>Banquet</span></div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="#contact" class="btn-gold nav-btn">Book Now</a>
+    <button class="menu-btn" onclick="openSidebar()"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- SIDEBAR -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<aside class="sidebar" id="sidebar">
+  <button class="sidebar-close" onclick="closeSidebar()"><i class="fa-solid fa-xmark"></i></button>
+  <h2>Rt Royal</h2>
+  <div class="divider"></div>
+  <p>Pakistan's most elegant wedding venue — where your special day becomes an unforgettable royal memory.</p>
+  <ul class="sidebar-links">
+    <li><a href="#home" onclick="closeSidebar()"><i class="fa-solid fa-house"></i> Home</a></li>
+    <li><a href="#packages" onclick="closeSidebar()"><i class="fa-solid fa-tags"></i> Packages</a></li>
+    <li><a href="#gallery" onclick="closeSidebar()"><i class="fa-solid fa-images"></i> Gallery</a></li>
+    <li><a href="#contact" onclick="closeSidebar()"><i class="fa-solid fa-location-dot"></i> Contact</a></li>
+  </ul>
+  <div class="sidebar-contact">
+    <h3>Contact Us</h3>
+    <p><i class="fa-solid fa-phone"></i> +92 300 1234567</p>
+    <p><i class="fa-solid fa-envelope"></i> info@rtroyalbanquet.com</p>
+    <p><i class="fa-solid fa-clock"></i> 10:00 AM – 10:00 PM</p>
+  </div>
+</aside>
+
+<!-- 1. HOME -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">✦ Luxury Banquet Venue ✦</div>
+    <h1>Make Your Special Day <span>Truly Royal</span></h1>
+    <div class="hero-divider">✦ ✦ ✦</div>
+    <p class="hero-tagline">Celebrate your most beautiful moments at Rt Royal Banquet. A perfect blend of elegance, tradition, and luxury.</p>
+    
+    <!-- Yahan buttons fix kiye hain (Neela link khatam kar diya) -->
+    <div class="hero-btns">
+      <a href="#contact" class="btn-gold">Book Your Event</a>
+      <a href="https://wa.me/923001234567?text=Assalam%20o%20Alaikum!%20I%20want%20to%20check%20date%20availability." target="_blank" class="btn-outline"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+    </div>
+    
+    <div class="hero-highlights">
+      <div class="highlight-item"><i class="fa-solid fa-gem"></i> Luxury Venue</div>
+      <div class="highlight-item"><i class="fa-solid fa-wand-magic-sparkles"></i> Elegant Decor</div>
+      <div class="highlight-item"><i class="fa-solid fa-building"></i> Spacious Hall</div>
+      <div class="highlight-item"><i class="fa-solid fa-calendar-check"></i> Event Booking</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. PACKAGES -->
+<section id="packages">
+  <div class="section-title">
+    <span class="sub">Our Pricing Plans</span>
+    <h2>Choose Your <span>Package</span></h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="package-grid">
+    <!-- SILVER -->
+    <div class="package-card">
+      <div class="package-icon"><i class="fa-solid fa-gem"></i></div>
+      <h3 class="package-name">Silver</h3>
+      <p class="package-desc">Perfect for intimate gatherings and family celebrations.</p>
+      <div class="package-price">
+        <span class="currency">Rs.</span>
+        <span class="amount">120K</span>
+        <span class="per">/ event</span>
+      </div>
+      <ul class="package-features">
+        <li><i class="fa-solid fa-check"></i> <b>Guests:</b> Up to 300</li>
+        <li><i class="fa-solid fa-check"></i> <b>Menu:</b> 1 Rice, 1 Curry, Salad, Raita, 1 Dessert</li>
+        <li><i class="fa-solid fa-check"></i> <b>Decor:</b> Basic Stage & Table setup</li>
+        <li><i class="fa-solid fa-check"></i> <b>Duration:</b> 4 hours</li>
+        <li><i class="fa-solid fa-check"></i> <b>Drinks:</b> Welcome drinks included</li>
+        <li><i class="fa-solid fa-check"></i> <b>Extras:</b> Extra guest Rs. 1,200/head + tax</li>
+      </ul>
+      <a href="https://wa.me/923001234567?text=Assalam%20o%20Alaikum!%20I%20am%20interested%20in%20the%20SILVER%20package%20(Rs%20120,000).%20Please%20share%20details." target="_blank" class="package-btn">Book on WhatsApp</a>
+    </div>
+
+    <!-- GOLDEN -->
+    <div class="package-card featured">
+      <div class="popular-badge">Most Popular</div>
+      <div class="package-icon"><i class="fa-solid fa-crown"></i></div>
+      <h3 class="package-name">Golden</h3>
+      <p class="package-desc">Our best-selling package for grand, memorable weddings.</p>
+      <div class="package-price">
+        <span class="currency">Rs.</span>
+        <span class="amount">170K</span>
+        <span class="per">/ event</span>
+      </div>
+      <ul class="package-features">
+        <li><i class="fa-solid fa-check"></i> <b>Guests:</b> Up to 700</li>
+        <li><i class="fa-solid fa-check"></i> <b>Menu:</b> 2 Rice, 2 Curries, BBQ, Salad, 2 Desserts</li>
+        <li><i class="fa-solid fa-check"></i> <b>Decor:</b> Premium Stage, LED Lights, Table setup</li>
+        <li><i class="fa-solid fa-check"></i> <b>Duration:</b> 6 hours</li>
+        <li><i class="fa-solid fa-check"></i> <b>Drinks:</b> Welcome drinks + Soft drinks</li>
+        <li><i class="fa-solid fa-check"></i> <b>Extras:</b> Extra guest Rs. 1,500/head + tax</li>
+      </ul>
+      <a href="https://wa.me/923001234567?text=Assalam%20o%20Alaikum!%20I%20am%20interested%20in%20the%20GOLDEN%20package%20(Rs%20170,000).%20Please%20share%20details." target="_blank" class="package-btn">Book on WhatsApp</a>
+    </div>
+
+    <!-- PLATINUM -->
+    <div class="package-card">
+      <div class="package-icon"><i class="fa-solid fa-star"></i></div>
+      <h3 class="package-name">Platinum</h3>
+      <p class="package-desc">The ultimate luxury experience with royal treatment.</p>
+      <div class="package-price">
+        <span class="currency">Rs.</span>
+        <span class="amount">220K</span>
+        <span class="per">/ event</span>
+      </div>
+      <ul class="package-features">
+        <li><i class="fa-solid fa-check"></i> <b>Guests:</b> Up to 1500</li>
+        <li><i class="fa-solid fa-check"></i> <b>Menu:</b> Premium Buffet (Mutton, Chicken, BBQ, 3 Desserts)</li>
+        <li><i class="fa-solid fa-check"></i> <b>Decor:</b> Luxury Theme, Laser Show, Bridal Stage</li>
+        <li><i class="fa-solid fa-check"></i> <b>Duration:</b> 8+ hours (Full Day)</li>
+        <li><i class="fa-solid fa-check"></i> <b>Drinks:</b> Premium Welcome Drinks + Live Counters</li>
+        <li><i class="fa-solid fa-check"></i> <b>Extras:</b> Extra guest Rs. 1,800/head + tax</li>
+      </ul>
+      <a href="https://wa.me/923001234567?text=Assalam%20o%20Alaikum!%20I%20am%20interested%20in%20the%20PLATINUM%20package%20(Rs%20220,000).%20Please%20share%20details." target="_blank" class="package-btn">Book on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- 3. GALLERY -->
+<section id="gallery">
+  <div class="section-title">
+    <span class="sub">Our Beautiful Venue</span>
+    <h2>Moments at <span>Rt Royal</span></h2>
+    <div class="line"></div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1000&q=80" alt="Grand Wedding Hall Interior at Rt Royal">
+      <div class="gallery-overlay"><span>Hall Interior</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800&q=80" alt="Elegant Wedding Stage Setup">
+      <div class="gallery-overlay"><span>Wedding Stage</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=800&q=80" alt="Banquet Entrance Decor">
+      <div class="gallery-overlay"><span>Entrance</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=800&q=80" alt="Premium Table Setup">
+      <div class="gallery-overlay"><span>Table Setup</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1000&q=80" alt="Real Wedding Event at Rt Royal">
+      <div class="gallery-overlay"><span>Real Event</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <button class="lightbox-close" onclick="closeLightbox(event)"><i class="fa-solid fa-xmark"></i></button>
+  <img id="lightbox-img" src="" alt="Expanded Gallery View">
+</div>
+
+<!-- 4. CONTACT & BOOKING -->
+<section id="contact">
+  <div class="section-title">
+    <span class="sub">Visit Us or Book Now</span>
+    <h2>Location & <span>Booking</span></h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="contact-layout">
+    <!-- Left Side: Info + Map -->
+    <div class="contact-info-wrap">
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+        <div class="contact-info">
+          <h4>Our Address</h4>
+          <p>Main Boulevard, Gulberg III<br>Lahore, Pakistan</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fa-solid fa-clock"></i></div>
+        <div class="contact-info">
+          <h4>Timing</h4>
+          <p>Monday – Sunday<br>10:00 AM – 10:00 PM</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+        <div class="contact-info">
+          <h4>Phone</h4>
+          <p><a href="tel:+923001234567">+92 300 1234567</a><br><a href="tel:+924235789000">+92 42 35789000</a></p>
+        </div>
+      </div>
+      
+      <!-- Google Map -->
+      <div class="map-wrap">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3401.779!2d74.3587!3d31.5204!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzHCsDMxJzEzLjQiTiA3NMKwMjEnMzEuMyJF!5e0!3m2!1sen!2s!4v1600000000000" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <!-- Right Side: Booking Form -->
+    <div class="booking-form-wrap">
+      <h3>Book Your Event</h3>
+      <form id="bookingForm" onsubmit="sendToWhatsApp(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="name" placeholder="Your Name" required>
+        </div>
+        <div class="form-group">
+          <label>Event Type</label>
+          <select id="eventType" required>
+            <option value="">Select Event</option>
+            <option value="Wedding">Wedding</option>
+            <option value="Mehndi">Mehndi</option>
+            <option value="Reception">Reception</option>
+            <option value="Birthday">Birthday</option>
+            <option value="Corporate">Corporate Event</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Event Date</label>
+            <input type="date" id="date" required>
+          </div>
+          <div class="form-group">
+            <label>Guest Count</label>
+            <input type="number" id="guests" placeholder="e.g. 300" required>
+          </div>
+        </div>
+        <button type="submit"><i class="fa-brands fa-whatsapp"></i> Send Inquiry on WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><i class="fa-solid fa-crown"></i> Rt Royal <span>Banquet</span></div>
+  <div class="footer-social">
+    <a href="#" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="#" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+    <a href="https://wa.me/923001234567" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 <span>Rt Royal Banquet</span>. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<div class="floating-wa">
+  <a href="https://wa.me/923001234567?text=Assalam%20o%20Alaikum!%20I%20want%20to%20check%20date%20availability." target="_blank" title="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+</div>
+
+<!-- SCRIPTS -->
+<script>
+  // Sidebar Functions
+  function openSidebar() {
+    document.getElementById('sidebar').classList.add('open');
+    document.getElementById('overlay').classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('overlay').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  // Lightbox Functions
+  function openLightbox(element) {
+    const imgSrc = element.querySelector('img').src;
+    document.getElementById('lightbox-img').src = imgSrc;
+    document.getElementById('lightbox').classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox(e) {
+    if(e.target.id === 'lightbox' || e.target.closest('.lightbox-close')) {
+      document.getElementById('lightbox').classList.remove('show');
+      document.body.style.overflow = '';
+    }
+  }
+
+  // Booking Form to WhatsApp
+  function sendToWhatsApp(event) {
+    event.preventDefault();
+    const name = document.getElementById('name').value;
+    const eventType = document.getElementById('eventType').value;
+    const date = document.getElementById('date').value;
+    const guests = document.getElementById('guests').value;
+
+    const phone = "923001234567"; // Apna WhatsApp number yahan dalein
+    const message = `Assalam o Alaikum! I want to book an event.%0A%0A*Name:* ${name}%0A*Event:* ${eventType}%0A*Date:* ${date}%0A*Guests:* ${guests}%0A%0APlease confirm availability.`;
+    
+    window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+  }
+</script>
+
+</body>
+</html>
